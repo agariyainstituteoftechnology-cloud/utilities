@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-in-One Utility App</title>
+    <link rel="stylesheet" href="all in one.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-tools"></i>
+                UtilityMaster
+            </div>
+            <a href="#" id="toggle">
+            <i class="fa-solid fa-bars"></i>
+            </a>
+            
+            <ul class="nav-links " id="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#calculator" class="nav-link">Calculator</a></li>
+                <li><a href="#currency" class="nav-link">Currency</a></li>
+                <li><a href="#weather" class="nav-link">Weather</a></li>
+                <li><a href="#unit" class="nav-link">Unit Converter</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="container">
+            <h1><i class="fas fa-home"></i> All-in-One Utility Tools</h1>
+            <div class="home-container">
+                <!-- Slider -->
+                <div class="slider-container">
+                    <div class="slider">
+                        <div class="slide active">
+                            <h2>Smart Calculator</h2>
+                            <p>Perform basic to advanced calculations with ease</p>
+                        </div>
+                        <div class="slide">
+                            <h2>Currency Converter</h2>
+                            <p>Convert between different world currencies in real-time</p>
+                        </div>
+                        <div class="slide">
+                            <h2>Weather App</h2>
+                            <p>Get accurate weather information for any location</p>
+                        </div>
+                        <div class="slide">
+                            <h2>Unit Converter</h2>
+                            <p>Convert between different measurement units seamlessly</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Controls Outside -->
+                <div class="slider-controls">
+                    <button class="prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <!-- Slider Dots Outside -->
+                <div class="slider-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+
+                <!-- App Buttons Grid -->
+                <div class="app-buttons">
+                    <button class="app-btn" onclick="showApp('calculator')">
+                        <i class="fas fa-calculator"></i>
+                        <span>Calculator</span>
+                    </button>
+                    <button class="app-btn" onclick="showApp('currency')">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Currency Converter</span>
+                    </button>
+                    <button class="app-btn" onclick="showApp('weather')">
+                        <i class="fas fa-cloud-sun"></i>
+                        <span>Weather App</span>
+                    </button>
+                    <button class="app-btn" onclick="showApp('unit')">
+                        <i class="fas fa-ruler-combined"></i>
+                        <span>Unit Converter</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="section">
+        <div class="container">
+            <h2><i class="fas fa-calculator"></i> Calculator</h2>
+            <div class="calculator">
+                <input type="text" id="calc-display" readonly>
+                <div class="calc-buttons">
+                    <button class="calc-btn clear">C</button>
+                    <button class="calc-btn clear">CE</button>
+                    <button class="calc-btn operator">%</button>
+                    <button class="calc-btn operator">/</button>
+                    <button class="calc-btn">7</button>
+                    <button class="calc-btn">8</button>
+                    <button class="calc-btn">9</button>
+                    <button class="calc-btn operator">*</button>
+                    <button class="calc-btn">4</button>
+                    <button class="calc-btn">5</button>
+                    <button class="calc-btn">6</button>
+                    <button class="calc-btn operator">-</button>
+                    <button class="calc-btn">1</button>
+                    <button class="calc-btn">2</button>
+                    <button class="calc-btn">3</button>
+                    <button class="calc-btn operator">+</button>
+                    <button class="calc-btn zero">0</button>
+                    <button class="calc-btn">.</button>
+                    <button class="calc-btn equals">=</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Currency Converter Section -->
+    <section id="currency" class="section">
+        <div class="container">
+            <h2><i class="fas fa-money-bill-wave"></i> Currency Converter</h2>
+            <div class="currency-converter">
+                <div class="converter-inputs">
+                    <div class="input-group">
+                        <input type="number" id="amount" placeholder="Enter amount" value="1">
+                        <select id="from-currency">
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="CAD">CAD - Canadian Dollar</option>
+                            <option value="AUD">AUD - Australian Dollar</option>
+                            <option value="CHF">CHF - Swiss Franc</option>
+                            <option value="CNY">CNY - Chinese Yuan</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                            <option value="PKR">PKR - Pakistani Rupee</option>
+                        </select>
+                    </div>
+                    <div class="swap-btn">
+                        <button id="swap-currencies"><i class="fas fa-exchange-alt"></i></button>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="converted-amount" placeholder="Converted amount" readonly>
+                        <select id="to-currency">
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="CAD">CAD - Canadian Dollar</option>
+                            <option value="AUD">AUD - Australian Dollar</option>
+                            <option value="CHF">CHF - Swiss Franc</option>
+                            <option value="CNY">CNY - Chinese Yuan</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                            <option value="PKR">PKR - Pakistani Rupee</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="convert-btn" class="action-btn">Convert Currency</button>
+                <div id="conversion-result" class="result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather App Section -->
+    <section id="weather" class="section">
+        <div class="container">
+            <h2><i class="fas fa-cloud-sun"></i> Weather App</h2>
+            <div class="weather-app">
+                <div class="weather-search">
+                    <input type="text" id="city-input" placeholder="Enter city name">
+                    <button id="search-weather"><i class="fas fa-search"></i> Search</button>
+                </div>
+                <div class="weather-display">
+                    <div class="weather-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="weather-info">
+                        <h3 id="city-name">Search for a city</h3>
+                        <div class="temperature" id="temperature">-</div>
+                        <div class="weather-description" id="weather-description">-</div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail">
+                            <i class="fas fa-tint"></i>
+                            <div class="label">Humidity</div>
+                            <div class="value" id="humidity">-</div>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-wind"></i>
+                            <div class="label">Wind Speed</div>
+                            <div class="value" id="wind-speed">-</div>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-temperature-low"></i>
+                            <div class="label">Feels Like</div>
+                            <div class="value" id="feels-like">-</div>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-compress-alt"></i>
+                            <div class="label">Pressure</div>
+                            <div class="value" id="pressure">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unit Converter Section -->
+    <section id="unit" class="section">
+        <div class="container">
+            <h2><i class="fas fa-ruler-combined"></i> Unit Converter</h2>
+            <div class="unit-converter">
+                <div class="converter-controls">
+                    <select id="category">
+                        <option value="length">Length</option>
+                        <option value="weight">Weight</option>
+                        <option value="temperature">Temperature</option>
+                        <option value="area">Area</option>
+                        <option value="volume">Volume</option>
+                    </select>
+                    
+                    <div class="unit-inputs">
+                        <div class="unit-group">
+                            <input type="number" id="unit-value" placeholder="Enter value" value="1">
+                            <select id="from-unit">
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="swap-btn">
+                            <button id="swap-units"><i class="fas fa-exchange-alt"></i></button>
+                        </div>
+                        <div class="unit-group">
+                            <input type="number" id="converted-unit" placeholder="Converted value" readonly>
+                            <select id="to-unit">
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button id="convert-unit-btn" class="action-btn">Convert Units</button>
+                    <div id="unit-result" class="result"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 UtilityMaster. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="all in one.js"></script>
+</body>
+</html>

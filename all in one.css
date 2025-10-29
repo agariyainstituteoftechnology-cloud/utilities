@@ -1,0 +1,752 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+}
+
+header {
+    background: #1e40af;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(30, 64, 175, 0.2);
+}
+
+.menu-icon {
+    display: none;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#toggle{
+    display: none;
+    color: #ffffff;
+}
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.section {
+    display: none;
+    padding: 2rem;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+}
+
+.section.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 8px 25px rgba(30, 64, 175, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+h1,
+h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #1e40af;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h2 i {
+    margin-right: 10px;
+}
+
+/* Home Section Styles - FADE SLIDER */
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(30, 64, 175, 0.1);
+    border: 1px solid #e2e8f0;
+    /* margin-bottom: 90px; Space for dots */
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    text-align: center;
+    background: #1e40af;
+    color: #ffffff;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+.slide p {
+    font-size: 1.2rem;
+    max-width: 80%;
+}
+
+.slider-controls {
+    margin-left: 80px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1rem;
+    z-index: 10;
+}
+
+.slider-controls button {
+    background: #1e40af;
+    border: none;
+    color: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+}
+
+.slider-controls button:hover {
+    background: #3b82f6;
+    transform: scale(1.1);
+}
+
+.slider-dots {
+    margin: 0px 0px 70px 70px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid #1e40af;
+}
+
+.dot.active {
+    background: #1e40af;
+    transform: scale(1.3);
+    box-shadow: 0 0 10px rgba(30, 64, 175, 0.5);
+}
+
+/* App Buttons Grid */
+.app-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.app-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: white;
+    text-decoration: none;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(30, 64, 175, 0.2);
+    border: none;
+    cursor: pointer;
+}
+
+.app-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(30, 64, 175, 0.4);
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+}
+
+.app-btn i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.app-btn span {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* Calculator Styles */
+.calculator {
+    max-width: 320px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 25px rgba(30, 64, 175, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+#calc-display {
+    width: 100%;
+    height: 60px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 10px;
+    font-size: 1.8rem;
+    text-align: right;
+    padding: 0 15px;
+    margin-bottom: 1rem;
+    color: #1e293b;
+    font-weight: bold;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calc-btn {
+    padding: 15px;
+    font-size: 1.2rem;
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.calc-btn:hover {
+    background: #3b82f6;
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+.calc-btn:active {
+    transform: scale(0.95);
+}
+
+.calc-btn.operator {
+    background: #1e40af;
+    color: #ffffff;
+    border: none;
+}
+
+.calc-btn.equals {
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+}
+
+.calc-btn.zero {
+    grid-column: span 2;
+}
+
+/* Currency Converter Styles */
+.currency-converter {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.converter-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.input-group input,
+.input-group select {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 1rem;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: 2px solid #3b82f6;
+    border-color: #3b82f6;
+}
+
+.swap-btn button {
+    background: #1e40af;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    color: #ffffff;
+}
+
+.swap-btn button:hover {
+    background: #3b82f6;
+    transform: rotate(180deg) scale(1.1);
+}
+
+.action-btn {
+    width: 100%;
+    padding: 15px;
+    background: #1e40af;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.action-btn:hover {
+    background: #3b82f6;
+    transform: translateY(-2px);
+}
+
+.result {
+    padding: 1rem;
+    background: #dbeafe;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+/* Weather App Styles */
+.weather-app {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.weather-search {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.weather-search input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 1rem;
+}
+
+.weather-search input:focus {
+    outline: 2px solid #3b82f6;
+    border-color: #3b82f6;
+}
+
+.weather-search button {
+    background: #1e40af;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.weather-search button:hover {
+    background: #3b82f6;
+    transform: translateY(-2px);
+}
+
+.weather-display {
+    text-align: center;
+    padding: 1.5rem;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.weather-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+.weather-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+.temperature {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #1e293b;
+}
+
+.weather-description {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-transform: capitalize;
+    color: #64748b;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.detail {
+    background: #ffffff;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.detail i {
+    font-size: 1.5rem;
+    color: #1e40af;
+    margin-bottom: 0.5rem;
+}
+
+.detail .label {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+.detail .value {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+/* Unit Converter Styles */
+.unit-converter {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.converter-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#category {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 1rem;
+}
+
+#category:focus {
+    outline: 2px solid #3b82f6;
+    border-color: #3b82f6;
+}
+
+.unit-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.unit-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.unit-group input,
+.unit-group select {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 1rem;
+}
+
+.unit-group input:focus,
+.unit-group select:focus {
+    outline: 2px solid #3b82f6;
+    border-color: #3b82f6;
+}
+
+/* Footer Styles */
+footer {
+    background: #1e40af;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    body {
+        width: 100%;
+    }
+
+    nav {
+        gap: 1rem;
+    }
+
+    #toggle {
+        display: inline;
+    }
+    .nav-links{
+        flex-direction: column;
+        position: absolute;
+        left: -100%;
+        top: 100%;
+        padding: 20px;
+        background-color: #1e40af;
+        align-items: center;
+        transition: 0.5s ease-in;
+        gap: 2rem;
+        width: 50%;
+    }
+    .nav-links.active{
+    left: 0;
+    }
+
+    .nav-links li {
+        margin-left: 0;
+    }
+
+    .home-container {
+        gap: 2rem;
+    }
+
+    .slider-container {
+        height: 200px;
+        /* margin-bottom: 80px; */
+    }
+
+    .slide h2 {
+        font-size: 1.8rem;
+    }
+
+    .slide p {
+        font-size: 1rem;
+    }
+
+    .slider-controls {
+        margin-left: 115px;
+    }
+
+    .slider-dots {
+        margin-left: 105px;
+    }
+
+    .app-buttons {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .converter-inputs,
+    .unit-inputs {
+        flex-direction: column;
+    }
+
+    .swap-btn {
+        margin: 0.5rem 0;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator {
+        max-width: 100%;
+        padding: 1rem;
+    }
+
+    .calc-buttons {
+        gap: 8px;
+    }
+
+    .calc-btn {
+        padding: 12px;
+        font-size: 1.1rem;
+    }
+
+    #calc-display {
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section {
+        padding: 1rem;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .weather-icon {
+        font-size: 3rem;
+    }
+
+    .temperature {
+        font-size: 2rem;
+    }
+
+    .slider-controls {
+        bottom: -60px;
+    }
+
+    .slider-dots {
+        bottom: -90px;
+    }
+
+    .app-btn {
+        padding: 1.5rem;
+    }
+
+    .app-btn i {
+        font-size: 2.5rem;
+    }
+
+    .app-btn span {
+        font-size: 1.1rem;
+    }
+}
